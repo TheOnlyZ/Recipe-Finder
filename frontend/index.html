@@ -10,37 +10,80 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, system-ui, sans-serif; background: #f5f5f5; color: #333; min-height: 100vh; }
-header { background: #2d6a4f; color: white; padding: 1rem 2rem; }
-header h1 { font-size: 1.5rem; }
-main { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
-.search-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); margin-bottom: 1.5rem; }
-.search-card label { display: block; font-weight: 600; margin-bottom: .5rem; }
-.search-row { display: flex; gap: .5rem; flex-wrap: wrap; }
-.search-row input { flex: 1; min-width: 200px; padding: .7rem 1rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
-.search-row button { padding: .7rem 1.5rem; background: #2d6a4f; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
-.search-row button:disabled { opacity: .5; }
-.tag-group { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
-.tag { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .7rem; background: #e8f5e9; border-radius: 20px; font-size: .85rem; cursor: pointer; }
+header { background: #2d6a4f; color: white; padding: 0.75rem 2rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+header h1 { font-size: 1.25rem; white-space: nowrap; }
+nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+nav button { background: transparent; color: rgba(255,255,255,0.7); border: none; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.9rem; border-radius: 6px 6px 0 0; transition: background 0.15s, color 0.15s; }
+nav button:hover { background: rgba(255,255,255,0.1); color: white; }
+nav button.active { background: white; color: #2d6a4f; font-weight: 600; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.search-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+.search-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.search-row input { flex: 1; min-width: 200px; padding: 0.7rem 1rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+.search-row button { padding: 0.7rem 1.5rem; background: #2d6a4f; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+.search-row button:disabled { opacity: 0.5; }
+.tag-group { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.7rem; background: #e8f5e9; border-radius: 20px; font-size: 0.85rem; }
 .tag .del { cursor: pointer; font-weight: bold; color: #999; }
 .tag .del:hover { color: #c33; }
-.stats { color: #666; font-size: .85rem; margin-bottom: 1rem; }
+.stats { color: #666; font-size: 0.85rem; margin-bottom: 1rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
-.card { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); cursor: pointer; transition: box-shadow .15s; }
-.card:hover { box-shadow: 0 3px 8px rgba(0,0,0,.15); }
-.card h3 { font-size: 1rem; margin-bottom: .5rem; color: #2d6a4f; }
-.card .meta { font-size: .8rem; color: #888; margin-bottom: .4rem; }
-.card .match-badge { display: inline-block; padding: .15rem .5rem; background: #d4edda; border-radius: 10px; font-size: .75rem; }
-.card .preview { font-size: .85rem; color: #555; margin-top: .4rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.recipe-detail { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.recipe-detail h2 { color: #2d6a4f; margin-bottom: .3rem; }
-.recipe-detail .source { color: #888; font-size: .85rem; margin-bottom: 1rem; }
-.recipe-detail h4 { margin: 1rem 0 .5rem; color: #555; }
-.recipe-detail .ing-list { list-style: none; }
-.recipe-detail .ing-list li { padding: .3rem 0; border-bottom: 1px solid #eee; font-size: .9rem; }
-.recipe-detail .instr-text { white-space: pre-wrap; font-size: .9rem; line-height: 1.6; }
-.btn-back { display: inline-block; margin-bottom: 1rem; padding: .5rem 1rem; color: #2d6a4f; text-decoration: none; cursor: pointer; border-radius: 6px; }
+.card { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: box-shadow 0.15s; }
+.card:hover { box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+.card h3 { font-size: 1rem; margin-bottom: 0.3rem; color: #2d6a4f; }
+.card .meta { font-size: 0.8rem; color: #888; margin-bottom: 0.4rem; }
+.card .match-badge { display: inline-block; padding: 0.15rem 0.5rem; background: #d4edda; border-radius: 10px; font-size: 0.75rem; margin-right: 0.3rem; }
+.card .preview { font-size: 0.85rem; color: #555; margin-top: 0.4rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.detail-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.detail-card h2 { color: #2d6a4f; margin-bottom: 0.3rem; }
+.detail-card .source { color: #888; font-size: 0.85rem; margin-bottom: 1rem; }
+.detail-card h4 { margin: 1rem 0 0.5rem; color: #555; }
+.detail-card ul.ing-list { list-style: none; }
+.detail-card ul.ing-list li { padding: 0.3rem 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+.detail-card .instr-text { white-space: pre-wrap; font-size: 0.9rem; line-height: 1.6; }
+.detail-card .flags { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.detail-card .flags h4 { margin: 0 0 0.5rem; }
+.detail-card .flag-item { font-size: 0.85rem; padding: 0.3rem 0; }
+.btn-back { display: inline-block; margin-bottom: 1rem; padding: 0.5rem 1rem; color: #2d6a4f; text-decoration: none; cursor: pointer; border-radius: 6px; font-size: 0.9rem; }
 .btn-back:hover { background: #e8f5e9; }
-.search-hint { font-size: .85rem; color: #999; margin-top: .4rem; }
+.loading { text-align: center; color: #888; padding: 2rem; }
+.empty { text-align: center; color: #999; padding: 2rem; }
+.form-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+.form-card label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.form-card input { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; margin-bottom: 0.8rem; }
+.form-card .form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.form-card .form-row > div { flex: 1; min-width: 200px; }
+.form-card button[type=submit] { padding: 0.7rem 1.5rem; background: #2d6a4f; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+.form-card button[type=submit]:disabled { opacity: 0.5; }
+.form-card .result-box { margin-top: 1rem; padding: 1rem; background: #f0faf0; border-radius: 8px; font-size: 0.9rem; }
+.form-card .result-box.fail { background: #fef0f0; }
+.review-card { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+.review-card h3 { color: #2d6a4f; font-size: 1rem; }
+.review-card .meta { color: #888; font-size: 0.8rem; margin: 0.3rem 0; }
+.review-card .flags-list { font-size: 0.85rem; color: #555; margin: 0.3rem 0; }
+.review-card .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.review-card .actions button { padding: 0.4rem 1rem; border-radius: 6px; border: 1px solid #ddd; cursor: pointer; font-size: 0.85rem; }
+.review-card .actions button.approve { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+.review-card .actions button.reject { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+.review-card .actions button.flag { background: #fff3cd; color: #856404; border-color: #ffeeba; }
+.review-card .actions button.resolve { background: #e2e3f5; color: #383d41; border-color: #d6d8db; }
+.review-card .excerpt { font-size: 0.85rem; color: #555; margin-top: 0.5rem; padding: 0.5rem; background: #f9f9f9; border-radius: 4px; max-height: 100px; overflow-y: auto; white-space: pre-wrap; }
+.review-card .reject-reason { margin-top: 0.5rem; display: flex; gap: 0.5rem; }
+.review-card .reject-reason input { flex: 1; padding: 0.4rem 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 0.85rem; }
+.review-card .reject-reason button { padding: 0.4rem 0.8rem; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+.run-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.run-table th { text-align: left; padding: 0.5rem; background: #f0f0f0; border-bottom: 2px solid #ddd; }
+.run-table td { padding: 0.5rem; border-bottom: 1px solid #eee; }
+.run-table .status-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 10px; font-size: 0.75rem; font-weight: 600; }
+.status-badge.completed { background: #d4edda; color: #155724; }
+.status-badge.running { background: #fff3cd; color: #856404; }
+.status-badge.failed { background: #f8d7da; color: #721c24; }
+.status-badge.budget_exceeded { background: #e2e3f5; color: #383d41; }
+.status-badge.pending { background: #e8e8e8; color: #666; }
+.status-badge.approved { background: #d4edda; color: #155724; }
+.status-badge.rejected { background: #f8d7da; color: #721c24; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -48,164 +91,475 @@ main { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useEffect, useCallback } = React;
+const API = '/api/v2';
 
-const API = '';
-
-function SearchBox({ query, onAdd, onRemove, onSearch }) {
-  const [input, setInput] = useState('');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const val = input.trim().toLowerCase();
-    if (!val) return;
-    if (!query.includes(val)) onAdd(val);
-    setInput('');
-  };
-
-  const handleKey = (e) => {
-    if (e.key === 'Enter') handleSubmit(e);
-  };
-
-  return (
-    <div className="search-card">
-      <label>What ingredients do you have?</label>
-      <div className="search-row">
-        <input
-          placeholder="e.g. chicken, eggs, butter"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKey}
-        />
-        <button onClick={handleSubmit} disabled={!input.trim()}>Add</button>
-        <button onClick={onSearch} disabled={query.length === 0}>Search</button>
-      </div>
-      {query.length > 0 && (
-        <div className="tag-group">
-          {query.map((t) => (
-            <span key={t} className="tag">
-              {t} <span className="del" onClick={() => onRemove(t)}>&times;</span>
-            </span>
-          ))}
-        </div>
-      )}
-      <div className="search-hint">Type an ingredient and press Enter or Add</div>
-    </div>
-  );
+function useActiveTab() {
+  const [tab, setTab] = useState('find');
+  const setActive = useCallback((t) => { setTab(t); window.history.replaceState(null, '', '#' + t); }, []);
+  useEffect(() => {
+    const h = window.location.hash.replace('#', '');
+    if (['find','browse','review','extractions'].includes(h)) setTab(h);
+  }, []);
+  return [tab, setActive];
 }
 
-function RecipeCard({ recipe, match, total, ratio, onClick }) {
-  const pct = ratio >= 1 ? 'All' : Math.round(ratio * 100) + '%';
-  return (
-    <div className="card" onClick={onClick}>
-      <h3>{recipe.title}</h3>
-      <div className="meta">
-        <span className="match-badge">{pct} match</span>
-        {match > 0 && <span> &middot; {match} ingredients</span>}
-      </div>
-      <div className="preview">{recipe.instructions.slice(0, 150)}</div>
-    </div>
-  );
+function StatusBadge({ status, label }) {
+  return <span className={'status-badge ' + (status || '')}>{label || status}</span>;
 }
 
-function RecipeDetail({ recipe, onBack }) {
+// ── Recipe Detail ────────────────────────────────────────────────────────────
+
+function RecipeDetail({ recipeId, onBack }) {
+  const [recipe, setRecipe] = useState(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    setLoading(true);
+    fetch(API + '/recipes/' + recipeId).then(r => r.json()).then(d => { setRecipe(d); setLoading(false); }).catch(() => setLoading(false));
+  }, [recipeId]);
+  if (loading) return <div className="loading">Loading...</div>;
+  if (!recipe) return <div className="empty">Recipe not found.</div>;
   return (
     <div>
-      <div className="btn-back" onClick={onBack}>&larr; Back to results</div>
-      <div className="recipe-detail">
+      <div className="btn-back" onClick={onBack}>&larr; Back</div>
+      <div className="detail-card">
         <h2>{recipe.title}</h2>
-        {recipe.book_id && <div className="source">Source book #{recipe.book_id}</div>}
+        <div className="source">Source book #{recipe.book_id} &middot; Confidence: {recipe.confidence != null ? (recipe.confidence * 100).toFixed(0) + '%' : 'N/A'} &middot; <StatusBadge status={recipe.review_status} label={recipe.review_status} /></div>
+        {recipe.yield_text && <p style={{color:'#666',fontSize:'0.9rem'}}>Yields: {recipe.yield_text}</p>}
+        {recipe.notes && <p style={{color:'#555',fontSize:'0.85rem',marginBottom:'0.5rem',fontStyle:'italic'}}>{recipe.notes}</p>}
         {recipe.ingredients && recipe.ingredients.length > 0 && (
           <>
             <h4>Ingredients</h4>
             <ul className="ing-list">
-              {recipe.ingredients.map((ing, i) => <li key={i}>{ing}</li>)}
+              {recipe.ingredients.map(ing => (
+                <li key={ing.id}>
+                  {ing.quantity && ing.unit ? ing.quantity + ' ' + ing.unit + ' ' : ''}
+                  {ing.ingredient_name || ing.raw_text}
+                  {ing.preparation ? ', ' + ing.preparation : ''}
+                  <span style={{color:'#aaa',fontSize:'0.75rem',marginLeft:'0.5rem'}}>({ing.raw_text})</span>
+                </li>
+              ))}
             </ul>
           </>
         )}
-        <h4>Instructions</h4>
-        <div className="instr-text">{recipe.instructions}</div>
+        {recipe.steps && recipe.steps.length > 0 && (
+          <>
+            <h4>Instructions</h4>
+            <ol className="instr-text" style={{paddingLeft:'1.5rem'}}>
+              {recipe.steps.map(s => <li key={s.id} style={{marginBottom:'0.5rem'}}>{s.instruction_text}</li>)}
+            </ol>
+          </>
+        )}
+        <div className="source" style={{marginTop:'1rem'}}>
+          Source lines {recipe.source_start_line}–{recipe.source_end_line} &middot; Run #{recipe.extraction_run_id}
+        </div>
       </div>
     </div>
   );
 }
 
-function App() {
-  const [query, setQuery] = useState([]);
+// ── Tab: Find Recipes ────────────────────────────────────────────────────────
+
+function FindRecipesTab() {
+  const [ingredients, setIngredients] = useState([]);
+  const [input, setInput] = useState('');
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [selected, setSelected] = useState(null);
   const [searched, setSearched] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
 
-  const addIngredient = (ing) => setQuery((q) => [...q, ing]);
-  const removeIngredient = (ing) => setQuery((q) => q.filter((t) => t !== ing));
+  const addIng = () => {
+    const val = input.trim().toLowerCase();
+    if (val && !ingredients.includes(val)) setIngredients([...ingredients, val]);
+    setInput('');
+  };
 
   const doSearch = useCallback(async () => {
-    if (query.length === 0) return;
-    setLoading(true);
-    setSelected(null);
-    setSearched(true);
+    if (ingredients.length === 0) return;
+    setLoading(true); setSelectedId(null); setSearched(true);
     try {
-      const params = new URLSearchParams({ ingredients: query.join(',') });
-      const resp = await fetch(`${API}/api/search?${params}`);
-      const data = await resp.json();
-      setResults(data);
-    } catch (err) {
-      console.error(err);
-      setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [query]);
+      const resp = await fetch(API + '/recipes/search-by-ingredients', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ingredients, match_all: false, include_unreviewed: true, limit: 50}),
+      });
+      setResults(await resp.json());
+    } catch (e) { setResults({total:0, results:[]}); }
+    setLoading(false);
+  }, [ingredients]);
 
-  const viewRecipe = async (id) => {
+  if (selectedId) return <RecipeDetail recipeId={selectedId} onBack={() => setSelectedId(null)} />;
+
+  return (
+    <div>
+      <div className="search-card">
+        <div className="search-row">
+          <input placeholder="e.g. chicken, eggs, butter" value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && addIng()} />
+          <button onClick={addIng} disabled={!input.trim()}>Add</button>
+          <button onClick={doSearch} disabled={ingredients.length === 0}>Search</button>
+        </div>
+        {ingredients.length > 0 && (
+          <div className="tag-group">
+            {ingredients.map(t => <span key={t} className="tag">{t} <span className="del" onClick={() => setIngredients(ingredients.filter(x => x !== t))}>&times;</span></span>)}
+          </div>
+        )}
+        <div style={{fontSize:'0.85rem',color:'#999',marginTop:'0.4rem'}}>Type an ingredient and press Enter or Add. Matches any ingredient. Shows approved + pending recipes.</div>
+      </div>
+      {loading && <div className="loading">Searching...</div>}
+      {!loading && results && results.total > 0 && (
+        <>
+          <div className="stats">{results.total} recipes found</div>
+          <div className="grid">
+            {results.results.map(r => (
+              <div key={r.recipe.id} className="card" onClick={() => setSelectedId(r.recipe.id)}>
+                <h3>{r.recipe.title}</h3>
+                <div className="meta">
+                  <span className="match-badge">{r.match_ratio >= 1 ? 'All' : Math.round(r.match_ratio * 100) + '%'} match</span>
+                  {r.match_count > 0 && <span>&middot; {r.match_count}/{r.total_ingredients} ingredients</span>}
+                  &middot; <StatusBadge status={r.recipe.review_status} />
+                </div>
+                <div className="meta">{r.recipe.book_title}</div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {!loading && searched && results && results.total === 0 && <div className="empty">No recipes found. Try different ingredients.</div>}
+    </div>
+  );
+}
+
+// ── Tab: Browse Books ────────────────────────────────────────────────────────
+
+function BrowseBooksTab() {
+  const [books, setBooks] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [selectedBook, setSelectedBook] = useState(null);
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  useEffect(() => { fetch(API + '/books').then(r => r.json()).then(d => { setBooks(d); setLoading(false); }).catch(() => setLoading(false)); }, []);
+
+  if (selectedRecipe) return <RecipeDetail recipeId={selectedRecipe} onBack={() => setSelectedRecipe(null)} />;
+
+  const viewBook = async (id) => {
+    const resp = await fetch(API + '/books/' + id);
+    setSelectedBook(await resp.json());
+  };
+
+  if (selectedBook) return (
+    <div>
+      <div className="btn-back" onClick={() => setSelectedBook(null)}>&larr; Books</div>
+      <div className="detail-card">
+        <h2>{selectedBook.title}</h2>
+        <div className="source">by {selectedBook.author} &middot; Gutenberg #{selectedBook.gutenberg_id} &middot; {selectedBook.recipe_count} recipes</div>
+        {selectedBook.recipes && selectedBook.recipes.length > 0 ? (
+          <div className="grid" style={{marginTop:'1rem'}}>
+            {selectedBook.recipes.map(r => (
+              <div key={r.id} className="card" onClick={() => setSelectedRecipe(r.id)}>
+                <h3>{r.title}</h3>
+                <div className="meta">
+                  <StatusBadge status={r.review_status} />
+                  &middot; {r.ingredient_count} ingredients &middot; {r.step_count} steps
+                </div>
+                {r.confidence != null && <div className="meta">Confidence: {(r.confidence * 100).toFixed(0)}%</div>}
+              </div>
+            ))}
+          </div>
+        ) : <div className="empty">No recipes extracted yet.</div>}
+      </div>
+    </div>
+  );
+
+  if (loading) return <div className="loading">Loading books...</div>;
+  if (!books || books.total === 0) return <div className="empty">No books in the database. Run an extraction first.</div>;
+
+  return (
+    <div>
+      <div className="stats">{books.total} books</div>
+      <div className="grid">
+        {books.books.map(b => (
+          <div key={b.id} className="card" onClick={() => viewBook(b.id)}>
+            <h3>{b.title}</h3>
+            <div className="meta">by {b.author} &middot; {b.recipe_count} recipes</div>
+            {b.subjects && b.subjects.length > 0 && <div className="meta">{b.subjects.join(', ')}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Tab: Review Queue ────────────────────────────────────────────────────────
+
+function ReviewQueueTab() {
+  const [recipes, setRecipes] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [rejectInputs, setRejectInputs] = useState({});
+  const [flagInputs, setFlagInputs] = useState({});
+  const [selected, setSelected] = useState(new Set());
+  const [bulkRejectReason, setBulkRejectReason] = useState(null);
+
+  const loadAll = useCallback(async () => {
     setLoading(true);
-    try {
-      const resp = await fetch(`${API}/api/recipes/${id}`);
-      const data = await resp.json();
-      setSelected(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
+    const resp = await fetch(API + '/recipes/review?status=pending&limit=200');
+    const data = await resp.json();
+    setRecipes(data.recipes || []);
+    setTotal(data.total || 0);
+    setSelected(new Set());
+    setBulkRejectReason(null);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { loadAll(); }, [loadAll]);
+
+  const doAction = async (id, action, body) => {
+    await fetch(API + '/recipes/' + id + '/' + action, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(body || {}),
+    });
+    loadAll();
+  };
+
+  const resolveFlag = async (recipeId, flagId) => {
+    await fetch(API + '/recipes/' + recipeId + '/flags/' + flagId + '/resolve', {method: 'PATCH'});
+    loadAll();
+  };
+
+  const addFlag = async (recipeId, flagType) => {
+    await fetch(API + '/recipes/' + recipeId + '/flags', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({flag_type: flagType, details: {}}),
+    });
+    loadAll();
+  };
+
+  const toggleSelect = (id) => {
+    const s = new Set(selected);
+    if (s.has(id)) s.delete(id); else s.add(id);
+    setSelected(s);
+  };
+
+  const toggleSelectAll = () => {
+    if (selected.size === recipes.length) {
+      setSelected(new Set());
+    } else {
+      setSelected(new Set(recipes.map(r => r.id)));
     }
   };
 
+  const doBulkApprove = async () => {
+    const ids = Array.from(selected);
+    if (ids.length === 0) return;
+    await fetch(API + '/recipes/bulk-approve', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({recipe_ids: ids}),
+    });
+    loadAll();
+  };
+
+  const doBulkReject = async (reason) => {
+    const ids = Array.from(selected);
+    if (ids.length === 0) return;
+    await fetch(API + '/recipes/bulk-reject', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({recipe_ids: ids, reason: reason || null}),
+    });
+    setBulkRejectReason(null);
+    loadAll();
+  };
+
+  if (loading) return <div className="loading">Loading review queue...</div>;
+
+  return (
+    <div>
+      <div className="stats">{total} recipes pending review</div>
+      <div style={{marginBottom:'0.8rem',display:'flex',gap:'0.5rem',flexWrap:'wrap',alignItems:'center'}}>
+        <button onClick={loadAll} style={{padding:'0.4rem 1rem',background:'#2d6a4f',color:'white',border:'none',borderRadius:'6px',cursor:'pointer'}}>Refresh</button>
+        <label style={{fontSize:'0.85rem',cursor:'pointer',display:'flex',alignItems:'center',gap:'0.3rem'}}>
+          <input type="checkbox" checked={recipes.length > 0 && selected.size === recipes.length} onChange={toggleSelectAll} disabled={recipes.length === 0} />
+          Select All ({recipes.length})
+        </label>
+        <button onClick={doBulkApprove} disabled={selected.size === 0} style={{padding:'0.4rem 1rem',background:'#d4edda',color:'#155724',border:'1px solid #c3e6cb',borderRadius:'6px',cursor:'pointer',fontSize:'0.85rem'}}>Approve Selected ({selected.size})</button>
+        <button onClick={() => setBulkRejectReason('')} disabled={selected.size === 0} style={{padding:'0.4rem 1rem',background:'#f8d7da',color:'#721c24',border:'1px solid #f5c6cb',borderRadius:'6px',cursor:'pointer',fontSize:'0.85rem'}}>Reject Selected ({selected.size})</button>
+      </div>
+      {bulkRejectReason !== null && (
+        <div className="reject-reason" style={{marginBottom:'1rem'}}>
+          <input placeholder="Reason for rejection (optional)" value={bulkRejectReason} onChange={e => setBulkRejectReason(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') doBulkReject(bulkRejectReason); }} style={{flex:1}} />
+          <button onClick={() => doBulkReject(bulkRejectReason)} style={{background:'#f8d7da',color:'#721c24',border:'1px solid #f5c6cb',borderRadius:'6px',cursor:'pointer'}}>Confirm Reject</button>
+          <button style={{background:'#eee'}} onClick={() => setBulkRejectReason(null)}>Cancel</button>
+        </div>
+      )}
+      {recipes.length === 0 ? <div className="empty">No pending recipes. Run an extraction first.</div> : recipes.map(r => (
+        <div key={r.id} className="review-card" style={{display:'flex',gap:'0.5rem'}}>
+          <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggleSelect(r.id)} style={{marginTop:'0.3rem',flexShrink:0}} />
+          <div style={{flex:1}}>
+            <h3>{r.title}</h3>
+            <div className="meta">Confidence: {r.confidence != null ? (r.confidence * 100).toFixed(0) + '%' : 'N/A'} &middot; Lines {r.source_start_line}–{r.source_end_line} &middot; Recipe #{r.id}</div>
+            {r.flags && r.flags.length > 0 && (
+              <div className="flags-list">
+                Flags: {r.flags.map(f => (
+                  <span key={f.id} style={{marginRight:'0.5rem'}}>
+                    [{f.flag_type}]
+                    {!f.resolved && <button className="resolve" style={{marginLeft:'0.3rem',padding:'0.15rem 0.4rem',fontSize:'0.75rem',borderRadius:'4px',border:'1px solid #ddd',cursor:'pointer'}} onClick={() => resolveFlag(r.id, f.id)}>resolve</button>}
+                  </span>
+                ))}
+              </div>
+            )}
+            <div className="excerpt">{r.raw_source_excerpt}</div>
+            <div className="actions">
+              <button className="approve" onClick={() => doAction(r.id, 'approve')}>Approve</button>
+              <button className="reject" onClick={() => setRejectInputs({...rejectInputs, [r.id]: ''})}>Reject</button>
+              <button className="flag" onClick={() => setFlagInputs({...flagInputs, [r.id]: ''})}>Flag</button>
+            </div>
+            {rejectInputs[r.id] !== undefined && (
+              <div className="reject-reason">
+                <input placeholder="Reason (optional)" value={rejectInputs[r.id]} onChange={e => setRejectInputs({...rejectInputs, [r.id]: e.target.value})} onKeyDown={e => { if (e.key === 'Enter') { const reason = rejectInputs[r.id]; setRejectInputs({...rejectInputs, [r.id]: undefined}); doAction(r.id, 'reject', {action:'reject', reason: reason || null}); }}} />
+                <button onClick={() => { const reason = rejectInputs[r.id]; setRejectInputs({...rejectInputs, [r.id]: undefined}); doAction(r.id, 'reject', {action:'reject', reason: reason || null}); }}>Confirm</button>
+                <button style={{background:'#eee'}} onClick={() => setRejectInputs({...rejectInputs, [r.id]: undefined})}>Cancel</button>
+              </div>
+            )}
+            {flagInputs[r.id] !== undefined && (
+              <div className="reject-reason">
+                <input placeholder="Flag type (e.g. wrong_ingredient)" value={flagInputs[r.id]} onChange={e => setFlagInputs({...flagInputs, [r.id]: e.target.value})} onKeyDown={e => { if (e.key === 'Enter') { const ft = flagInputs[r.id]; setFlagInputs({...flagInputs, [r.id]: undefined}); if (ft) addFlag(r.id, ft); }}} />
+                <button onClick={() => { const ft = flagInputs[r.id]; setFlagInputs({...flagInputs, [r.id]: undefined}); if (ft) addFlag(r.id, ft); }}>Add</button>
+                <button style={{background:'#eee'}} onClick={() => setFlagInputs({...flagInputs, [r.id]: undefined})}>Cancel</button>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── Tab: Extractions ─────────────────────────────────────────────────────────
+
+function ExtractionsTab() {
+  const [gutenbergId, setGutenbergId] = useState('');
+  const [filePath, setFilePath] = useState('');
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [triggerLoading, setTriggerLoading] = useState(false);
+  const [triggerResult, setTriggerResult] = useState(null);
+  const [runs, setRuns] = useState(null);
+  const [runsLoading, setRunsLoading] = useState(true);
+  const [selectedRun, setSelectedRun] = useState(null);
+
+  const loadRuns = useCallback(async () => {
+    setRunsLoading(true);
+    const resp = await fetch(API + '/extractions?limit=100');
+    const data = await resp.json();
+    setRuns(data); setRunsLoading(false);
+  }, []);
+
+  useEffect(() => { loadRuns(); }, [loadRuns]);
+
+  const triggerExtraction = async (e) => {
+    e.preventDefault();
+    setTriggerLoading(true); setTriggerResult(null);
+    try {
+      const resp = await fetch(API + '/extractions', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({gutenberg_id: parseInt(gutenbergId), file_path: filePath, title, author}),
+      });
+      const data = await resp.json();
+      setTriggerResult({ok: resp.status === 201, data});
+    } catch (e) { setTriggerResult({ok: false, data: {detail: String(e)}}); }
+    setTriggerLoading(false);
+    loadRuns();
+  };
+
+  const viewRun = async (id) => {
+    const resp = await fetch(API + '/extractions/' + id);
+    setSelectedRun(await resp.json());
+  };
+
+  if (selectedRun) return (
+    <div>
+      <div className="btn-back" onClick={() => setSelectedRun(null)}>&larr; Runs</div>
+      <div className="detail-card">
+        <h4>Run #{selectedRun.id}</h4>
+        <div className="meta">Status: <StatusBadge status={selectedRun.status} /> &middot; Provider: {selectedRun.provider} &middot; Model: {selectedRun.model}</div>
+        <div className="meta">Requests: {selectedRun.request_count} &middot; Cost: ${selectedRun.cost_estimate_usd.toFixed(4)}</div>
+        <div className="meta">Prompt: {selectedRun.prompt_version} &middot; Schema: {selectedRun.schema_version}</div>
+        <div className="meta">Source doc: #{selectedRun.source_document_id}</div>
+        {selectedRun.started_at && <div className="meta">Started: {new Date(selectedRun.started_at).toLocaleString()}</div>}
+        {selectedRun.completed_at && <div className="meta">Completed: {new Date(selectedRun.completed_at).toLocaleString()}</div>}
+        {selectedRun.error_message && <div className="reject-reason" style={{marginTop:'0.5rem',padding:'0.5rem',background:'#fef0f0',borderRadius:'4px',color:'#721c24'}}>Error: {selectedRun.error_message}</div>}
+      </div>
+    </div>
+  );
+
+  return (
+    <div>
+      <div className="form-card">
+        <h3 style={{marginBottom:'0.8rem'}}>Trigger New Extraction</h3>
+        <form onSubmit={triggerExtraction}>
+          <div className="form-row">
+            <div><label>Gutenberg ID</label><input type="number" value={gutenbergId} onChange={e => setGutenbergId(e.target.value)} required placeholder="e.g. 1025" /></div>
+            <div><label>File Path</label><input type="text" value={filePath} onChange={e => setFilePath(e.target.value)} required placeholder="data/texts/pg1025.txt" /></div>
+          </div>
+          <div className="form-row">
+            <div><label>Title (optional)</label><input type="text" value={title} onChange={e => setTitle(e.target.value)} placeholder="Book title" /></div>
+            <div><label>Author (optional)</label><input type="text" value={author} onChange={e => setAuthor(e.target.value)} placeholder="Book author" /></div>
+          </div>
+          <button type="submit" disabled={triggerLoading || !gutenbergId || !filePath}>{triggerLoading ? 'Running...' : 'Run Extraction'}</button>
+        </form>
+        {triggerResult && (
+          <div className={'result-box' + (triggerResult.ok ? '' : ' fail')}>
+            {triggerResult.ok ? (
+              <span>Run #{triggerResult.data.run_id}: <StatusBadge status={triggerResult.data.status} /> &middot; {triggerResult.data.recipe_count} recipes from {triggerResult.data.segment_count} segments &middot; Cost: ${triggerResult.data.cost_estimate_usd.toFixed(4)}</span>
+            ) : (
+              <span>Error: {triggerResult.data.detail}</span>
+            )}
+          </div>
+        )}
+      </div>
+
+      <h3 style={{marginBottom:'0.5rem'}}>Run History</h3>
+      {runsLoading ? <div className="loading">Loading runs...</div> : !runs || runs.total === 0 ? <div className="empty">No extraction runs yet.</div> : (
+        <div style={{overflowX:'auto'}}>
+          <table className="run-table">
+            <thead><tr><th>ID</th><th>Status</th><th>Model</th><th>Requests</th><th>Cost</th><th>Started</th></tr></thead>
+            <tbody>
+              {runs.runs.map(r => (
+                <tr key={r.id} style={{cursor:'pointer'}} onClick={() => viewRun(r.id)}>
+                  <td>{r.id}</td>
+                  <td><StatusBadge status={r.status} /></td>
+                  <td>{r.model}</td>
+                  <td>{r.request_count}</td>
+                  <td>${r.cost_estimate_usd.toFixed(4)}</td>
+                  <td>{r.started_at ? new Date(r.started_at).toLocaleString() : '-'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── App ──────────────────────────────────────────────────────────────────────
+
+function App() {
+  const [tab, setTab] = useActiveTab();
+  const tabs = [
+    {id:'find', label:'Find Recipes'},
+    {id:'browse', label:'Browse Books'},
+    {id:'review', label:'Review Queue'},
+    {id:'extractions', label:'Extractions'},
+  ];
   return (
     <div>
       <header>
         <h1>Recipe Recommender</h1>
+        <nav>{tabs.map(t => <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>{t.label}</button>)}</nav>
       </header>
       <main>
-        <SearchBox
-          query={query}
-          onAdd={addIngredient}
-          onRemove={removeIngredient}
-          onSearch={doSearch}
-        />
-
-        {loading && <p style={{ textAlign: 'center', color: '#888' }}>Searching...</p>}
-
-        {selected ? (
-          <RecipeDetail recipe={selected} onBack={() => setSelected(null)} />
-        ) : results && results.length > 0 ? (
-          <>
-            <div className="stats">{results.length} recipes found</div>
-            <div className="grid">
-              {results.map((r) => (
-                <RecipeCard
-                  key={r.recipe.id}
-                  recipe={r.recipe}
-                  match={r.match_count}
-                  total={r.total_ingredients}
-                  ratio={r.match_ratio}
-                  onClick={() => viewRecipe(r.recipe.id)}
-                />
-              ))}
-            </div>
-          </>
-        ) : searched ? (
-          <p style={{ textAlign: 'center', color: '#888' }}>No recipes found. Try different ingredients.</p>
-        ) : null}
+        <div className={'tab-content' + (tab === 'find' ? ' active' : '')}><FindRecipesTab /></div>
+        <div className={'tab-content' + (tab === 'browse' ? ' active' : '')}><BrowseBooksTab /></div>
+        <div className={'tab-content' + (tab === 'review' ? ' active' : '')}><ReviewQueueTab /></div>
+        <div className={'tab-content' + (tab === 'extractions' ? ' active' : '')}><ExtractionsTab /></div>
       </main>
     </div>
   );

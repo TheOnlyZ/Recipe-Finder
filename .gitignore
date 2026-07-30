@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+backups/
+data/recipes_v2.db

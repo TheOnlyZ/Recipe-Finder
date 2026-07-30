@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.database import init_db, get_session
 from backend.models import Book, Recipe
 from backend.schemas import RecipeOut, BookOut, RecipeSearchResult
+from backend_v2.api import router as v2_router
 
 FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
 
@@ -24,6 +25,10 @@ app.add_middleware(
 @app.on_event("startup")
 def startup():
     init_db()
+    from backend_v2.database import init_db as init_v2_db
+    init_v2_db()
+
+app.include_router(v2_router)
 
 
 def _find_ingredient_words(ingredients: list[str]) -> set[str]:

@@ -1,3 +1,7 @@
+# LEGACY — This heuristic parser is preserved as reference material only.
+# Version-two extraction uses an LLM-based pipeline. Do not expand or reuse
+# this module for new extraction work. See extractor/ for the current approach.
+
 import re
 from dataclasses import dataclass, field
 

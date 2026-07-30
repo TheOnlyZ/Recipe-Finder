@@ -4,6 +4,7 @@ import ssl
 import urllib.request
 from pathlib import Path
 from dataclasses import dataclass, field
+from typing import Optional
 
 import certifi
 
@@ -22,6 +23,7 @@ class BookEntry:
     authors: str
     subjects: str
     text_url: str
+    language: str = ""
 
 
 def download_catalog(catalog_path: Path) -> Path:
@@ -65,7 +67,11 @@ def is_cookbook(subjects: str) -> bool:
     return True
 
 
-def filter_cookbooks(catalog_path: Path, max_books: int = 30) -> list[BookEntry]:
+def filter_cookbooks(
+    catalog_path: Path,
+    max_books: int = 30,
+    language: Optional[str] = None,
+) -> list[BookEntry]:
     entries: list[BookEntry] = []
     with open(catalog_path, "r", encoding="utf-8", errors="replace") as f:
         reader = csv.DictReader(f)
@@ -76,6 +82,10 @@ def filter_cookbooks(catalog_path: Path, max_books: int = 30) -> list[BookEntry]
             book_id = row.get("Text#", "").strip()
             if not book_id or not book_id.isdigit():
                 continue
+            row_lang = (row.get("Language") or "").strip()
+            first_lang = row_lang.split(";")[0].strip().lower() if row_lang else ""
+            if language and not first_lang.startswith(language.lower()):
+                continue
             entries.append(
                 BookEntry(
                     id=int(book_id),
@@ -83,6 +93,7 @@ def filter_cookbooks(catalog_path: Path, max_books: int = 30) -> list[BookEntry]
                     authors=(row.get("Authors") or "").strip(),
                     subjects=subjects,
                     text_url=f"https://www.gutenberg.org/cache/epub/{book_id}/pg{book_id}.txt",
+                    language=first_lang,
                 )
             )
             if len(entries) >= max_books:

@@ -1,0 +1,5 @@
+Alembic migrations for the version-two recipe database.
+
+These migrations target backend.database.V2Base metadata and the RECIPE_DB_URL
+setting. They must not be run against data/recipes.db, which is preserved as a
+legacy reference database.
